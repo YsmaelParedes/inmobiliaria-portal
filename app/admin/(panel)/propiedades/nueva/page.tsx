@@ -7,7 +7,7 @@ export default function NuevaPropiedadPage() {
     <div>
       {/* Sticky page header */}
       <header
-        className="flex items-end justify-between gap-6 px-10 py-7 bg-white sticky top-0 z-20"
+        className="flex items-end justify-between gap-4 px-4 md:px-10 py-5 md:py-7 bg-white sticky top-0 z-20 flex-wrap"
         style={{ borderBottom: "0.5px solid #E8E4DC" }}
       >
         <div>
@@ -31,7 +31,7 @@ export default function NuevaPropiedadPage() {
         </Link>
       </header>
 
-      <div className="px-10 py-8">
+      <div className="px-4 md:px-10 py-6 md:py-8">
         <PropertyForm
           action={createProperty}
           submitLabel="Crear propiedad"

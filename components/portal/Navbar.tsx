@@ -42,7 +42,7 @@ export default function Navbar() {
               }
         }
       >
-        <div className="max-w-[1320px] mx-auto px-8 py-5 flex items-center justify-between">
+        <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-4 md:py-5 flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-baseline gap-1 group">
             <span
@@ -114,7 +114,7 @@ export default function Navbar() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden flex flex-col gap-[5px] p-2 text-brand-primary"
+            className="md:hidden flex flex-col gap-[5px] min-h-[44px] min-w-[44px] items-center justify-center text-brand-primary hover:opacity-70 transition-opacity"
             aria-label="Abrir menú"
             onClick={() => setDrawerOpen(true)}
           >
@@ -142,7 +142,7 @@ export default function Navbar() {
               </span>
               <button
                 onClick={() => setDrawerOpen(false)}
-                className="p-2 text-brand-muted hover:text-brand-primary transition-colors"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center text-brand-muted hover:text-brand-primary transition-colors"
                 aria-label="Cerrar menú"
               >
                 <svg

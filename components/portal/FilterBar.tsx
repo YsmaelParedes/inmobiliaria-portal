@@ -253,9 +253,9 @@ export default function FilterBar({ states, total }: Props) {
           marginTop: "80px",
         }}
       >
-        <div className="max-w-[1320px] mx-auto px-8 py-3.5 flex items-center justify-between gap-6 flex-wrap">
+        <div className="max-w-[1320px] mx-auto px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 md:gap-6 flex-wrap">
           {/* LEFT: Type tabs */}
-          <div className="flex gap-1 flex-wrap">
+          <div className="flex gap-1 overflow-x-auto flex-nowrap [&::-webkit-scrollbar]:hidden pb-0.5">
             {TYPE_TABS.map((tab) => (
               <button
                 key={tab.id}

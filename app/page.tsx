@@ -98,7 +98,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       </Suspense>
 
       {/* Results grid */}
-      <section className="max-w-[1320px] mx-auto px-8 py-6">
+      <section className="max-w-[1320px] mx-auto px-4 md:px-8 py-6">
         {!properties?.length ? (
           <div
             className="text-center py-24 rounded bg-white"

@@ -41,7 +41,7 @@ export default function FeaturedStrip({ properties }: Props) {
   if (!items.length) return null;
 
   return (
-    <section className="max-w-[1320px] mx-auto mt-6 px-8">
+    <section className="max-w-[1320px] mx-auto mt-6 px-4 md:px-8">
       {/* Header */}
       <div className="flex items-baseline justify-between mb-6">
         <div>
@@ -65,10 +65,7 @@ export default function FeaturedStrip({ properties }: Props) {
       </div>
 
       {/* Grid */}
-      <div
-        className="grid gap-4"
-        style={{ gridTemplateColumns: "repeat(4,1fr)" }}
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {items.map((property) => (
           <Link
             key={property.id}

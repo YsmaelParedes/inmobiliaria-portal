@@ -181,7 +181,7 @@ export default async function PropiedadPage({ params }: PageProps) {
 
       {/* Breadcrumb */}
       <nav
-        className="max-w-[1320px] mx-auto px-8 pt-24 pb-0 flex items-center gap-2.5 flex-wrap"
+        className="max-w-[1320px] mx-auto px-4 md:px-8 pt-20 md:pt-24 pb-0 flex items-center gap-2.5 flex-wrap"
         style={{ fontSize: "11px", color: "#777777", textTransform: "uppercase", letterSpacing: "0.08em" }}
       >
         <Link href="/" className="hover:text-brand-primary transition-colors">
@@ -205,7 +205,7 @@ export default async function PropiedadPage({ params }: PageProps) {
 
       {/* Property header */}
       <header
-        className="max-w-[1320px] mx-auto px-8 pt-5 pb-6 flex justify-between items-end gap-8 flex-wrap"
+        className="max-w-[1320px] mx-auto px-4 md:px-8 pt-5 pb-6 flex justify-between items-end gap-8 flex-wrap"
       >
         <div className="flex-1" style={{ minWidth: "280px" }}>
           {/* Badges */}
@@ -275,21 +275,13 @@ export default async function PropiedadPage({ params }: PageProps) {
       </header>
 
       {/* Gallery */}
-      <section className="max-w-[1320px] mx-auto px-8">
+      <section className="max-w-[1320px] mx-auto px-4 md:px-8">
         <PropertyGallery images={p.images ?? []} title={p.title} />
       </section>
 
       {/* Main 2-column content */}
-      <section className="max-w-[1320px] mx-auto px-8 pt-16 pb-20">
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr 420px",
-            gap: "80px",
-            alignItems: "start",
-          }}
-          className="max-md:grid-cols-1 max-md:gap-12"
-        >
+      <section className="max-w-[1320px] mx-auto px-4 md:px-8 pt-10 md:pt-16 pb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-12 lg:gap-[80px] items-start">
           {/* LEFT: info */}
           <div>
             {/* Attributes */}
@@ -300,10 +292,7 @@ export default async function PropiedadPage({ params }: PageProps) {
               <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand-accent mb-4">
                 ● El inmueble
               </p>
-              <div
-                className="grid gap-6"
-                style={{ gridTemplateColumns: "repeat(4,1fr)" }}
-              >
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
                 <Attr
                   icon={<BedIcon />}
                   label="Recámaras"
@@ -422,7 +411,7 @@ export default async function PropiedadPage({ params }: PageProps) {
           </div>
 
           {/* RIGHT: sidebar */}
-          <aside style={{ position: "sticky", top: "100px" }}>
+          <aside className="lg:sticky lg:top-[100px]">
             <DetailSidebar property={p} />
           </aside>
         </div>
@@ -444,10 +433,7 @@ export default async function PropiedadPage({ params }: PageProps) {
             >
               Propiedades similares
             </h2>
-            <div
-              className="grid gap-8 max-md:grid-cols-1"
-              style={{ gridTemplateColumns: "repeat(3,1fr)" }}
-            >
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {similarProperties.slice(0, 3).map((sp: Property) => (
                 <PropertyCard key={sp.id} property={sp} />
               ))}

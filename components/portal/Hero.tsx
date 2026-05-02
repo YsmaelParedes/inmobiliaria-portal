@@ -86,21 +86,14 @@ export default function Hero({ featuredHero }: Props) {
   }
 
   return (
-    <section className="relative max-w-[1320px] mx-auto px-8 pt-10">
+    <section className="relative max-w-[1320px] mx-auto px-4 md:px-8 pt-10">
       {/* Two-column editorial grid */}
       <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "1.1fr 1fr",
-          gap: "56px",
-          minHeight: "min(78vh,640px)",
-          alignItems: "end",
-          paddingBottom: "48px",
-        }}
-        className="max-md:grid-cols-1 max-md:gap-10"
+        className="grid grid-cols-1 md:grid-cols-[1.1fr_1fr] gap-10 md:gap-[56px] items-end pb-12 md:pb-[48px]"
+        style={{ minHeight: "min(78vh,640px)" }}
       >
         {/* LEFT COLUMN */}
-        <div style={{ paddingTop: "80px" }}>
+        <div className="pt-8 md:pt-[80px]">
           {/* Eyebrow */}
           <p
             className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-muted mb-7 flex items-center gap-3"
@@ -142,7 +135,7 @@ export default function Hero({ featuredHero }: Props) {
 
           {/* Stats */}
           <div
-            className="flex gap-12 pt-7"
+            className="flex gap-6 sm:gap-12 pt-7"
             style={{ borderTop: "0.5px solid #E8E4DC" }}
           >
             <Stat n="142" label="Propiedades activas" />
@@ -237,12 +230,10 @@ export default function Hero({ featuredHero }: Props) {
       <div className="relative" style={{ zIndex: 5 }}>
         <form
           onSubmit={handleSearch}
-          className="bg-white rounded"
+          className="bg-white rounded grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_auto]"
           style={{
             border: "0.5px solid #E8E4DC",
             padding: "8px",
-            display: "grid",
-            gridTemplateColumns: "2fr 1fr 1fr auto",
             boxShadow: "0 12px 36px -12px rgba(44,74,62,0.12)",
           }}
         >
@@ -271,8 +262,7 @@ export default function Hero({ featuredHero }: Props) {
 
           {/* Field 2: Tipo */}
           <label
-            className="flex items-center gap-3.5 py-3.5 px-5 cursor-pointer"
-            style={{ borderLeft: "0.5px solid #E8E4DC" }}
+            className="flex items-center gap-3.5 py-3.5 px-5 cursor-pointer lg:border-l lg:border-[#E8E4DC]"
             htmlFor="hero-tipo"
           >
             <span className="text-brand-muted shrink-0">
@@ -300,8 +290,7 @@ export default function Hero({ featuredHero }: Props) {
 
           {/* Field 3: Operación */}
           <label
-            className="flex items-center gap-3.5 py-3.5 px-5 cursor-pointer"
-            style={{ borderLeft: "0.5px solid #E8E4DC" }}
+            className="flex items-center gap-3.5 py-3.5 px-5 cursor-pointer lg:border-l lg:border-[#E8E4DC]"
             htmlFor="hero-op"
           >
             <span className="text-brand-muted shrink-0">
@@ -327,8 +316,7 @@ export default function Hero({ featuredHero }: Props) {
           {/* Search button */}
           <button
             type="submit"
-            className="bg-brand-primary text-white px-8 rounded text-[12px] uppercase tracking-[0.12em] flex items-center gap-2.5 hover:bg-[#1f3530] transition-colors whitespace-nowrap"
-            style={{ margin: "0" }}
+            className="bg-brand-primary text-white px-8 rounded text-[12px] uppercase tracking-[0.12em] flex items-center justify-center gap-2.5 hover:bg-[#1f3530] active:bg-[#162b25] transition-colors whitespace-nowrap min-h-[52px] lg:min-h-0 disabled:opacity-50"
           >
             <SearchIcon />
             Buscar

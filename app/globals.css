@@ -55,6 +55,12 @@
 }
 
 @layer base {
+  :focus-visible {
+    outline: 2px solid #2C4A3E;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
   :root {
     --background: oklch(0.98 0.004 95);
     --foreground: oklch(0.145 0 0);
