@@ -8,12 +8,13 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+      fontFamily: {
+        display: ["var(--font-display)", "Syne", "sans-serif"],
+        body:    ["var(--font-body)", "Inter", "sans-serif"],
       },
     },
   },
   plugins: [],
 };
+
 export default config;

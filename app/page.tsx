@@ -1,101 +1,157 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import { createClient } from "@/lib/supabase/server";
+import Navbar from "@/components/portal/Navbar";
+import Hero from "@/components/portal/Hero";
+import FeaturedStrip from "@/components/portal/FeaturedStrip";
+import FilterBar from "@/components/portal/FilterBar";
+import PropertyCard from "@/components/portal/PropertyCard";
+import ValuePropsSection from "@/components/portal/ValuePropsSection";
+import Footer from "@/components/portal/Footer";
+import type { Property, PropertyType, OperationType } from "@/types/database";
 
-export default function Home() {
+interface PageProps {
+  searchParams: {
+    q?: string;
+    tipo?: string;
+    op?: string;
+    estado?: string;
+    rec?: string;
+    ban?: string;
+    estac?: string;
+    mascotas?: string;
+    precio_min?: string;
+    precio_max?: string;
+    area_min?: string;
+    area_max?: string;
+  };
+}
+
+export default async function HomePage({ searchParams }: PageProps) {
+  const supabase = createClient();
+
+  // Estados disponibles para el filtro
+  const { data: stateRows } = await supabase
+    .from("properties")
+    .select("state")
+    .eq("published", true)
+    .not("state", "is", null);
+
+  const states = Array.from(
+    new Set((stateRows ?? []).map((r) => r.state as string).filter(Boolean))
+  ).sort();
+
+  // Featured properties for Hero + FeaturedStrip
+  const { data: featuredProperties } = await supabase
+    .from("properties")
+    .select(
+      "id, slug, title, type, operation, price, currency, location, city, images, featured, published"
+    )
+    .eq("published", true)
+    .eq("featured", true)
+    .order("created_at", { ascending: false })
+    .limit(4);
+
+  const featuredHero = (featuredProperties?.[0] as Property) ?? null;
+
+  // Query with all filters
+  let query = supabase
+    .from("properties")
+    .select("*")
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  if (searchParams.tipo)
+    query = query.eq("type", searchParams.tipo as PropertyType);
+  if (searchParams.op)
+    query = query.eq("operation", searchParams.op as OperationType);
+  if (searchParams.estado)
+    query = query.eq("state", searchParams.estado);
+  if (searchParams.precio_min)
+    query = query.gte("price", Number(searchParams.precio_min));
+  if (searchParams.precio_max)
+    query = query.lte("price", Number(searchParams.precio_max));
+  if (searchParams.rec)
+    query = query.gte("bedrooms", Number(searchParams.rec));
+  if (searchParams.ban && searchParams.ban !== "0")
+    query = query.gte("bathrooms", Number(searchParams.ban));
+  if (searchParams.estac && searchParams.estac !== "0")
+    query = query.gte("parking", Number(searchParams.estac));
+  if (searchParams.area_min)
+    query = query.gte("area_m2", Number(searchParams.area_min));
+  if (searchParams.area_max)
+    query = query.lte("area_m2", Number(searchParams.area_max));
+  if (searchParams.mascotas)
+    query = query.eq("pets_allowed", true);
+
+  const { data: properties } = await query;
+  const total = properties?.length ?? 0;
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <Navbar />
+      <Hero featuredHero={featuredHero} />
+      <FeaturedStrip properties={(featuredProperties as Property[]) ?? []} />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      {/* Sticky filter bar */}
+      <Suspense>
+        <FilterBar states={states} total={total} />
+      </Suspense>
+
+      {/* Results grid */}
+      <section className="max-w-[1320px] mx-auto px-8 py-6">
+        {!properties?.length ? (
+          <div
+            className="text-center py-24 rounded bg-white"
+            style={{ border: "1px dashed #E8E4DC" }}
           >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+            <div
+              className="w-16 h-16 rounded-full bg-brand-badge text-brand-primary inline-flex items-center justify-center mb-6"
+            >
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </div>
+            <p
+              className="font-display font-medium text-brand-text mb-2"
+              style={{ fontSize: "28px" }}
+            >
+              Sin resultados
+            </p>
+            <p
+              className="text-[14px] text-brand-muted mx-auto mb-7"
+              style={{ maxWidth: "360px" }}
+            >
+              No encontramos propiedades con esos filtros. Prueba a relajar tu
+              búsqueda o explora otras zonas de nuestro catálogo.
+            </p>
+            <a
+              href="/"
+              className="bg-brand-primary text-white text-xs uppercase tracking-widest px-6 py-3 rounded inline-block hover:bg-[#1f3530] transition-colors"
+            >
+              Ver todas las propiedades
+            </a>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {properties.map((p: Property) => (
+              <PropertyCard key={p.id} property={p} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <ValuePropsSection />
+      <Footer />
+    </>
   );
 }
